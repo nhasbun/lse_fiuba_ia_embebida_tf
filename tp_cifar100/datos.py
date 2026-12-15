@@ -15,13 +15,15 @@ Reglas que fija este módulo (no cambiarlas, las usa `evaluar.py`):
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import numpy as np
 import torch
 import torch.nn.functional as F
 
-DATASETS_DIR = Path(__file__).resolve().parent / "datasets"  # caché local, se baja una vez
+_DEFAULT_DATASETS_DIR = Path(__file__).resolve().parent / "datasets"  # caché local, se baja una vez
+DATASETS_DIR = Path(os.environ.get("TP_CIFAR100_DATA", str(_DEFAULT_DATASETS_DIR)))
 
 MEAN = (0.5071, 0.4865, 0.4409)
 STD = (0.2673, 0.2564, 0.2762)
