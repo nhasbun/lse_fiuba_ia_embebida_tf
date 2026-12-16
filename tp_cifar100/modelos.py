@@ -132,9 +132,6 @@ CONFIGS: dict[str, dict] = {
         ],
     },
 
-    # dws1 con etapa 2 en bloques "ir" (atajo residual y campo 5x5 de vuelta, barato en
-    # pesos y MACs). El primer bloque va con exp=1 para no expandir a 32x32: con exp=2
-    # el tensor intermedio (20 canales) llevaría el pico a ~30 KB, fuera de Plata.
     "resnet20_w10_ir20_40_dws1": {
         "stem": (10, 1),
         "stages": [
@@ -145,10 +142,6 @@ CONFIGS: dict[str, dict] = {
         ],
     },
 
-    # ir20 con etapa 2 a 18 canales: los 3 tensores vivos en el dw del bloque exp=2
-    # (entrada del atajo + expandido + salida) dan 5·18·256 B = 23,0 KB ≤ 24 KB,
-    # mientras que con 20 medían 25,6 KB. La etapa 1 vuelve a "dws": un atajo a
-    # 32x32 deja 3 tensores de 10 canales vivos = 30 KB.
     "resnet20_w10_ir18_40_dws1": {
         "stem": (10, 1),
         "stages": [
@@ -156,6 +149,25 @@ CONFIGS: dict[str, dict] = {
             ("ir",    18, 1, 2, 1),
             ("ir",    18, 3, 1, 2),
             ("basic", 40, 3, 2, 1),
+        ],
+    },
+
+    "resnet20_w8_ir18_36": {
+        "stem": (8, 1),
+        "stages": [
+            ("ir",    8, 4, 1, 1),
+            ("ir",   18, 1, 2, 1),
+            ("ir",   18, 4, 1, 2),
+            ("basic", 36, 3, 2, 1),
+        ],
+    },
+
+    "resnet20_w8_32_26_dws12_r16": {
+        "stem": (10, 1),
+        "stages": [
+            ("dws",   8,  3, 1, 1),
+            ("dws",   32, 2, 2, 1),
+            ("basic", 26, 2, 1, 1),
         ],
     },
 }
