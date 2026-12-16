@@ -142,6 +142,7 @@ CONFIGS: dict[str, dict] = {
         ],
     },
 
+    # Silver winner
     "resnet20_w10_ir18_40_dws1": {
         "stem": (10, 1),
         "stages": [
@@ -168,6 +169,30 @@ CONFIGS: dict[str, dict] = {
             ("dws",   8,  3, 1, 1),
             ("dws",   32, 2, 2, 1),
             ("basic", 26, 2, 1, 1),
+        ],
+    },
+
+    # ==== Intentos ORO
+    "resnet20_w8_dws_gold": {
+        "stem": (8, 1),
+        "stages": [
+            ("dws",  8, 1, 1, 1),
+            ("dws", 16, 1, 2, 1),
+            ("dws", 32, 2, 1, 1),
+            ("dws", 48, 1, 2, 1),
+            ("dws", 64, 3, 1, 1),
+        ],
+    },
+
+    "resnet20_w8_dws16_r4": {
+        "stem": (8, 1),
+        "stages": [
+            ("dws",  8, 1, 1, 1),
+            ("dws", 16, 1, 2, 1),
+            ("dws", 32, 2, 1, 1),
+            ("dws", 64, 1, 2, 1),
+            ("dws", 80, 1, 2, 1),
+            ("dws", 80, 2, 1, 1),
         ],
     },
 }

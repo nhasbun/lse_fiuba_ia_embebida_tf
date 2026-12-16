@@ -173,7 +173,7 @@ Camino utilizado:
 
 - Fue un camino de harta iteración. Nos apoyamos en entrenamiento sobre GPU utilizando la plataforma de https://modal.com/ + KD, similar a la etapa de Bronce.
 
-- El modelo que mejor resultado nos dio fue `resnet20_w10_ir18_40_dws1` -> Pero quedamos justos con un accuracy de 61,93 % cuantizado.
+- El modelo que mejor resultado nos dió fue `resnet20_w10_ir18_40_dws1` -> Pero quedamos justos con un accuracy de 61,93 % cuantizado.
 
 - Acá hicimos un poco de brute force para empujar lo que faltaba. Pasamos el entrenamiento de 300 epochs a 500 epochs, logrando el resultado de Plata.
 
@@ -190,3 +190,66 @@ Observaciones:
 - El monitoreo de recursos previo al entrenamiento fue crucial en esta etapa. Buscamos optimizar al máximo los recursos disponibles y tratar de calzar los parámetros, MACs y activaciones con el techo objetivo.
 - El uso de GPU redujo de forma considerable los tiempos de entrenamiento. Pudimos usar KD con
   libertad y epochs también con buen grado de libertad.
+
+### Nivel Oro
+
+✅ Alcanzado con modelo resnet20_w8_dws_gold + técnica de KD
+
+```
+=== oro.onnx ===
+Parámetros:            24,300  (~23.7 KB en int8)
+MACs:                  1.86 M
+Pico de activaciones:  16.0 KB  (en Conv /features/features.1/f/f.0/f.0.0/Conv)
+Cuantizando a int8 con esp-ppq y midiendo accuracy en 10000 imágenes de test...
+Pesos (.espdl):        46.9 KB  (oro.espdl)
+Accuracy float:        56.39 %
+Accuracy int8 (sim):   54.34 %
+Niveles que cumple:    Oro
+Compite:               no (hay que cumplir la fila de Bronce)
+Score:                 0.0321  (menor es mejor)
+```
+
+Camino utilizado:
+
+- Iteramos con algunas redes basadas en DWS sin entrenar, dado que son livianas. Optimizamos capas y
+  parámetros.
+- Nos enfocamos en forma agresiva en reducir y optimizar los recursos.
+- Las activaciones, por ejemplo, nos dejan un margen de 0 bytes.
+
+```python
+    "resnet20_w8_dws_gold": {
+        "stem": (8, 1),
+        "stages": [
+            ("dws",  8, 1, 1, 1),
+            ("dws", 16, 1, 2, 1),
+            ("dws", 32, 2, 1, 1),
+            ("dws", 48, 1, 2, 1),
+            ("dws", 64, 3, 1, 1),
+        ],
+    },
+
+    "resnet20_w8_dws16_r4": {
+        "stem": (8, 1),
+        "stages": [
+            ("dws",  8, 1, 1, 1),
+            ("dws", 16, 1, 2, 1),
+            ("dws", 32, 2, 1, 1),
+            ("dws", 64, 1, 2, 1),
+            ("dws", 80, 1, 2, 1),
+            ("dws", 80, 2, 1, 1),
+        ],
+    },
+```
+
+- Este camino fue un poco más directo que en el caso de Plata.
+- Dado que hay poco espacio DWS fue casi obligatorio, luego empezamos a jugar con sus parámetros.
+- Luego de optimizados los parámetros y los recursos, hicimos un training de KD + 300 epochs,
+  similar a los casos anteriores.
+
+Reproducción:
+
+```bash
+uv run python entrenar.py resnet20_w8_dws_gold --epocas 300 --teacher baseline_resnet56.pth --T 2 --alpha 0.5 --nombre resnet20_w8_dws_gold_kd_t2a05_e300_s0
+
+uv run python evaluar.py salidas/resnet20_w8_dws_gold_kd_t2a05_e300_s0.onnx --json salidas/resnet20_w8_dws_gold_kd_t2a05_e300_s0.eval.json
+```
