@@ -114,7 +114,8 @@ CONFIGS: dict[str, dict] = {
     "resnet20_w10_20_40": resnet_cifar(3, anchos=(10, 20, 40)),
     "resnet20_w10_20_44": resnet_cifar(3, anchos=(10, 20, 44)),
 
-    "resnet20_w10_20_40_dws12": {
+    # Redes de etapas mixtas y all-DWS (nomenclatura: mix_<layout>_<anchos> / all_dws_<anchos>).
+    "mix_dws_dws_basic_10_20_40": {
         "stem": (10, 1),
         "stages": [
             ("dws",   10, 3, 1, 1),
@@ -123,7 +124,7 @@ CONFIGS: dict[str, dict] = {
         ],
     },
 
-    "resnet20_w10_12_40_dws1": {
+    "mix_dws_basic_basic_10_12_40": {
         "stem": (10, 1),
         "stages": [
             ("dws",   10, 3, 1, 1),
@@ -132,7 +133,7 @@ CONFIGS: dict[str, dict] = {
         ],
     },
 
-    "resnet20_w10_ir20_40_dws1": {
+    "mix_dws_ir_basic_10_20_40": {
         "stem": (10, 1),
         "stages": [
             ("dws",   10, 3, 1, 1),
@@ -143,7 +144,7 @@ CONFIGS: dict[str, dict] = {
     },
 
     # Silver winner
-    "resnet20_w10_ir18_40_dws1": {
+    "mix_dws_ir_basic_10_18_40": {
         "stem": (10, 1),
         "stages": [
             ("dws",   10, 3, 1, 1),
@@ -153,7 +154,7 @@ CONFIGS: dict[str, dict] = {
         ],
     },
 
-    "resnet20_w8_ir18_36": {
+    "mix_ir_ir_basic_8_18_36": {
         "stem": (8, 1),
         "stages": [
             ("ir",    8, 4, 1, 1),
@@ -163,7 +164,7 @@ CONFIGS: dict[str, dict] = {
         ],
     },
 
-    "resnet20_w8_32_26_dws12_r16": {
+    "mix_dws_dws_basic_8_32_26": {
         "stem": (10, 1),
         "stages": [
             ("dws",   8,  3, 1, 1),
@@ -172,8 +173,8 @@ CONFIGS: dict[str, dict] = {
         ],
     },
 
-    # ==== Intentos ORO
-    "resnet20_w8_dws_gold": {
+    # Gold winner
+    "all_dws_8_16_32_48_64": {
         "stem": (8, 1),
         "stages": [
             ("dws",  8, 1, 1, 1),
@@ -184,7 +185,7 @@ CONFIGS: dict[str, dict] = {
         ],
     },
 
-    "resnet20_w8_dws16_r4": {
+    "all_dws_8_16_32_64_80": {
         "stem": (8, 1),
         "stages": [
             ("dws",  8, 1, 1, 1),

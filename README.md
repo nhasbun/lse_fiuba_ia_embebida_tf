@@ -89,7 +89,7 @@ Observaciones:
 
 ### Nivel Plata
 
-✅ Alcanzado con modelo resnet20_w10_ir18_40_dws1 + técnica de KD
+✅ Alcanzado con modelo mix_dws_ir_basic_10_18_40 + técnica de KD
 
 ```
 === plata.onnx ===
@@ -113,7 +113,7 @@ Camino utilizado:
 - Antes de entrenar estimamos el uso de los recursos de la red de forma similar a lo hecho para Bronce. Corremos `prever.py` y luego `evaluar.py` sobre la red no entrenada.
 
 ```python
-    "resnet20_w10_20_40_dws12": {
+    "mix_dws_dws_basic_10_20_40": {
         "stem": (10, 1),
         "stages": [
             ("dws",   10, 3, 1, 1),
@@ -122,7 +122,7 @@ Camino utilizado:
         ],
     },
 
-    "resnet20_w10_12_40_dws1": {
+    "mix_dws_basic_basic_10_12_40": {
         "stem": (10, 1),
         "stages": [
             ("dws",   10, 3, 1, 1),
@@ -131,7 +131,7 @@ Camino utilizado:
         ],
     },
 
-    "resnet20_w10_ir20_40_dws1": {
+    "mix_dws_ir_basic_10_20_40": {
         "stem": (10, 1),
         "stages": [
             ("dws",   10, 3, 1, 1),
@@ -141,7 +141,7 @@ Camino utilizado:
         ],
     },
 
-    "resnet20_w10_ir18_40_dws1": {
+    "mix_dws_ir_basic_10_18_40": {
         "stem": (10, 1),
         "stages": [
             ("dws",   10, 3, 1, 1),
@@ -151,7 +151,7 @@ Camino utilizado:
         ],
     },
 
-    "resnet20_w8_ir18_36": {
+    "mix_ir_ir_basic_8_18_36": {
         "stem": (8, 1),
         "stages": [
             ("ir",    8, 4, 1, 1),
@@ -161,7 +161,7 @@ Camino utilizado:
         ],
     },
 
-    "resnet20_w8_32_26_dws12_r16": {
+    "mix_dws_dws_basic_8_32_26": {
         "stem": (10, 1),
         "stages": [
             ("dws",   8,  3, 1, 1),
@@ -173,16 +173,16 @@ Camino utilizado:
 
 - Fue un camino de harta iteración. Nos apoyamos en entrenamiento sobre GPU utilizando la plataforma de https://modal.com/ + KD, similar a la etapa de Bronce.
 
-- El modelo que mejor resultado nos dió fue `resnet20_w10_ir18_40_dws1` -> Pero quedamos justos con un accuracy de 61,93 % cuantizado.
+- El modelo que mejor resultado nos dió fue `mix_dws_ir_basic_10_18_40` -> Pero quedamos justos con un accuracy de 61,93 % cuantizado.
 
 - Acá hicimos un poco de brute force para empujar lo que faltaba. Pasamos el entrenamiento de 300 epochs a 500 epochs, logrando el resultado de Plata.
 
 Reproducción:
 
 ```bash
-uv run python entrenar.py resnet20_w10_ir18_40_dws1 --epocas 500 --teacher baseline_resnet56.pth --T 2 --alpha 0.5 --nombre resnet20_w10_ir18_40_dws1_kd_t2a05_e500_s0
+uv run python entrenar.py mix_dws_ir_basic_10_18_40 --epocas 500 --teacher baseline_resnet56.pth --T 2 --alpha 0.5 --nombre mix_dws_ir_basic_10_18_40_kd_t2a05_e500_s0
 
-uv run python evaluar.py salidas/resnet20_w10_ir18_40_dws1_kd_t2a05_e500_s0.onnx --json salidas/resnet20_w10_ir18_40_dws1_kd_t2a05_e500_s0.eval.json
+uv run python evaluar.py salidas/mix_dws_ir_basic_10_18_40_kd_t2a05_e500_s0.onnx --json salidas/mix_dws_ir_basic_10_18_40_kd_t2a05_e500_s0.eval.json
 ```
 
 Observaciones:
@@ -193,7 +193,7 @@ Observaciones:
 
 ### Nivel Oro
 
-✅ Alcanzado con modelo resnet20_w8_dws_gold + técnica de KD
+✅ Alcanzado con modelo all_dws_8_16_32_48_64 + técnica de KD
 
 ```
 === oro.onnx ===
@@ -217,7 +217,7 @@ Camino utilizado:
 - Las activaciones, por ejemplo, nos dejan un margen de 0 bytes.
 
 ```python
-    "resnet20_w8_dws_gold": {
+    "all_dws_8_16_32_48_64": {
         "stem": (8, 1),
         "stages": [
             ("dws",  8, 1, 1, 1),
@@ -228,7 +228,7 @@ Camino utilizado:
         ],
     },
 
-    "resnet20_w8_dws16_r4": {
+    "all_dws_8_16_32_64_80": {
         "stem": (8, 1),
         "stages": [
             ("dws",  8, 1, 1, 1),
@@ -249,7 +249,7 @@ Camino utilizado:
 Reproducción:
 
 ```bash
-uv run python entrenar.py resnet20_w8_dws_gold --epocas 300 --teacher baseline_resnet56.pth --T 2 --alpha 0.5 --nombre resnet20_w8_dws_gold_kd_t2a05_e300_s0
+uv run python entrenar.py all_dws_8_16_32_48_64 --epocas 300 --teacher baseline_resnet56.pth --T 2 --alpha 0.5 --nombre all_dws_8_16_32_48_64_kd_t2a05_e300_s0
 
-uv run python evaluar.py salidas/resnet20_w8_dws_gold_kd_t2a05_e300_s0.onnx --json salidas/resnet20_w8_dws_gold_kd_t2a05_e300_s0.eval.json
+uv run python evaluar.py salidas/all_dws_8_16_32_48_64_kd_t2a05_e300_s0.onnx --json salidas/all_dws_8_16_32_48_64_kd_t2a05_e300_s0.eval.json
 ```
