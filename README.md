@@ -28,6 +28,8 @@ Ver detalles en [ENUNCIADO.md](./tp_cifar100/ENUNCIADO.md).
 
 En esta sección vamos dejando un resumen ejecutivo de los objetivos alcanzados.
 
+![](./img/pareto.png)
+
 ### Nivel Bronce
 
 ✅ Alcanzado con modelo resnet20_w10_20_40 + técnica de KD
